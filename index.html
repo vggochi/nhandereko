@@ -1,0 +1,924 @@
+# Website Completo para Apresentação do Projeto Salve este arquivo como
+`index.html`. ```html
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Apresentação do Projeto | SENAI</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background: #f8f4ea;
+        color: #2d3748;
+        overflow-x: hidden;
+      }
+
+      ::-webkit-scrollbar {
+        width: 10px;
+      }
+
+      ::-webkit-scrollbar-thumb {
+        background: #68d391;
+        border-radius: 10px;
+      }
+
+      nav {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 18px 8%;
+        background: rgba(248, 244, 234, 0.96);
+        backdrop-filter: blur(10px);
+        z-index: 1000;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      .logo {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #2f855a;
+      }
+
+      nav ul {
+        display: flex;
+        list-style: none;
+        gap: 25px;
+      }
+
+      nav a {
+        color: #1f2937;
+        text-decoration: none;
+        transition: 0.3s;
+        font-weight: 500;
+      }
+
+      nav a:hover {
+        color: #2f855a;
+      }
+
+      header {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 100px 8%;
+        background:
+          linear-gradient(rgba(32, 64, 40, 0.72), rgba(60, 40, 20, 0.72)),
+          url("https://tudorondonia.com/uploads/28-04-20-eh75nebcks6n965.jpg");
+        background-size: cover;
+        background-position: center;
+      }
+
+      .hero {
+        max-width: 950px;
+        animation: fadeUp 1s ease;
+      }
+
+      .tag {
+        display: inline-block;
+        background: rgba(56, 189, 248, 0.15);
+        color: #2f855a;
+        padding: 10px 18px;
+        border-radius: 999px;
+        margin-bottom: 25px;
+        border: 1px solid rgba(56, 189, 248, 0.3);
+        font-size: 0.9rem;
+      }
+
+      .hero h1 {
+        color: #f7fafc;
+        font-size: 4.5rem;
+        line-height: 1.1;
+        margin-bottom: 25px;
+      }
+
+      .hero h1 span {
+        color: #2f855a;
+      }
+
+      .hero p {
+        color: #f8fafc;
+        color: #f1f5f9;
+        color: #4a5568;
+        line-height: 1.9;
+        font-size: 1.15rem;
+        margin-bottom: 35px;
+      }
+
+      .hero-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        padding: 15px 35px;
+        border-radius: 14px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: 0.3s;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .btn-primary {
+        background: #68d391;
+        color: #0f172a;
+      }
+
+      .btn-secondary {
+        border: 2px solid rgba(255, 255, 255, 0.1);
+        color: white;
+        background: rgba(255, 255, 255, 0.05);
+      }
+
+      .btn:hover {
+        transform: translateY(-5px);
+      }
+
+      section {
+        padding: 100px 8%;
+      }
+
+      .section-title {
+        text-align: center;
+        margin-bottom: 60px;
+      }
+
+      .section-title h2 {
+        font-size: 3rem;
+        margin-bottom: 15px;
+        color: #2f855a;
+      }
+
+      .section-title p {
+        color: #4a5568;
+        max-width: 800px;
+        margin: auto;
+        line-height: 1.8;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 30px;
+      }
+
+      .card {
+        background: linear-gradient(145deg, #ffffff, #f8f4ea);
+        padding: 35px;
+        border-radius: 25px;
+        transition: 0.35s;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .card::before {
+        border-radius: 20px 20px 0 0;
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 5px;
+        background: #68d391;
+      }
+
+      .card:hover {
+        border: 1px solid rgba(47, 133, 90, 0.25);
+        transform: translateY(-10px);
+        box-shadow: 0 18px 40px rgba(47, 133, 90, 0.18);
+      }
+
+      .card-icon {
+        font-size: 3rem;
+        margin-bottom: 20px;
+      }
+
+      .card h3 {
+        margin-bottom: 15px;
+        font-size: 1.4rem;
+      }
+
+      .card p {
+        color: #4a5568;
+        line-height: 1.8;
+      }
+
+      .timeline {
+        display: grid;
+        gap: 30px;
+        max-width: 1000px;
+        margin: auto;
+      }
+
+      .timeline-item {
+        background: linear-gradient(145deg, #ffffff, #f8f4ea);
+        padding: 30px;
+        border-left: 5px solid #2f855a;
+        border-radius: 20px;
+      }
+
+      .timeline-item h3 {
+        margin-bottom: 10px;
+        color: #2f855a;
+      }
+
+      .timeline-item p {
+        color: #4a5568;
+        line-height: 1.8;
+      }
+
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 25px;
+      }
+
+      .gallery-item {
+        overflow: hidden;
+        border-radius: 22px;
+        position: relative;
+        background: #ffffff;
+      }
+
+      .gallery-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: 0.4s;
+        display: block;
+      }
+
+      .gallery-item:hover img {
+        transform: scale(1.08);
+      }
+
+      .gallery-text {
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+        padding: 20px;
+        background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+      }
+
+      .gallery-text h4 {
+        margin-bottom: 5px;
+      }
+
+      .video-wrapper {
+        background: #ffffff;
+        padding: 30px;
+        border-radius: 30px;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        max-width: 1200px;
+        margin: auto;
+      }
+
+      .video-info {
+        text-align: center;
+        margin-bottom: 25px;
+      }
+
+      .video-info h3 {
+        font-size: 2rem;
+        margin-bottom: 10px;
+        color: #2f855a;
+      }
+
+      .video-info p {
+        color: #4a5568;
+        line-height: 1.8;
+      }
+
+      .video-container {
+        position: relative;
+        width: 100%;
+        padding-bottom: 56.25%;
+        border-radius: 20px;
+        overflow: hidden;
+        background: #ede0c8;
+      }
+
+      .video-container iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border: none;
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 25px;
+        margin-top: 60px;
+      }
+
+      .stat {
+        background: linear-gradient(145deg, #ffffff, #f8f4ea);
+        padding: 35px;
+        border-radius: 20px;
+        text-align: center;
+      }
+
+      .stat h3 {
+        font-size: 3rem;
+        color: #2f855a;
+        margin-bottom: 10px;
+      }
+
+      .stat p {
+        color: #4a5568;
+      }
+
+      .team {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 25px;
+      }
+
+      .member {
+        background: linear-gradient(145deg, #ffffff, #f8f4ea);
+        border-radius: 25px;
+        overflow: hidden;
+        text-align: center;
+        transition: 0.3s;
+      }
+
+      .member:hover {
+        transform: translateY(-8px);
+      }
+
+      .member img {
+        width: 100%;
+        height: 260px;
+        object-fit: cover;
+      }
+
+      .member-content {
+        padding: 25px;
+      }
+
+      .member-content h3 {
+        margin-bottom: 8px;
+      }
+
+      .member-content p {
+        color: #2f855a;
+      }
+
+      footer {
+        padding: 40px;
+        text-align: center;
+        background: #d6c3a5;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      footer p {
+        color: #4a5568;
+        line-height: 1.8;
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(40px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @media (max-width: 900px) {
+        nav {
+          flex-direction: column;
+          gap: 15px;
+        }
+
+        nav ul {
+          flex-wrap: wrap;
+          justify-content: center;
+        }
+
+        .hero h1 {
+          font-size: 3rem;
+        }
+
+        .section-title h2 {
+          font-size: 2.2rem;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .hero h1 {
+          font-size: 2.4rem;
+        }
+
+        .hero p {
+          font-size: 1rem;
+        }
+
+        .hero-buttons {
+          flex-direction: column;
+        }
+
+        .btn {
+          justify-content: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="logo">Nhandereko</div>
+
+      <ul>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#problema">Problema</a></li>
+        <li><a href="#solucao">Solução</a></li>
+        <li><a href="#funcionalidades">Funcionalidades</a></li>
+        <li><a href="#video">Pitch</a></li>
+        <li><a href="#equipe">Equipe</a></li>
+      </ul>
+    </nav>
+
+    <header>
+      <div class="hero">
+        <div class="tag">Projeto Desenvolvido no SENAI São Paulo</div>
+
+        <h1>Valorizando os <span>povos indígenas brasileiros</span></h1>
+
+        <p>
+          <span style="color: #f8fafc"
+            >O projeto Nhandereko foi desenvolvido com o objetivo de valorizar
+            os povos indígenas brasileiros através da tecnologia, promovendo
+            educação, conscientização cultural e acesso a conteúdos interativos
+            sobre as tradições, línguas, histórias e direitos dos povos
+            originários.</span
+          >
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#video" class="btn btn-primary"> ▶ Assistir Pitch </a>
+
+          <a href="#funcionalidades" class="btn btn-secondary">
+            Ver Funcionalidades
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <section id="sobre">
+      <div class="section-title">
+        <h2>Quem são os Povos Indígenas?</h2>
+        <p>
+          Os povos indígenas são os povos originários do Brasil, presentes muito
+          antes da chegada dos colonizadores portugueses. Eles possuem culturas,
+          tradições, crenças, idiomas e modos de vida próprios, representando
+          uma das maiores riquezas culturais e históricas do país. Atualmente,
+          existem mais de 300 etnias indígenas e centenas de línguas diferentes
+          espalhadas por diversas regiões brasileiras, demonstrando a enorme
+          diversidade existente entre os povos originários.
+        </p>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <h3>Diversidade Cultural</h3>
+          <p>
+            O Brasil possui mais de 300 etnias indígenas e cerca de 270 línguas
+            diferentes. Povos como Tikúna, Guarani Kaiowá, Kokama, Makuxí e
+            Guajajara representam apenas uma parte da enorme diversidade
+            cultural indígena brasileira.
+          </p>
+        </div>
+
+        <div class="timeline-item">
+          <h3>Tradições e Conhecimentos</h3>
+          <p>
+            Os povos indígenas preservam conhecimentos ancestrais extremamente
+            importantes relacionados à natureza, agricultura, medicina natural,
+            espiritualidade e preservação ambiental. Muitas comunidades mantêm
+            tradições transmitidas oralmente através de histórias, músicas,
+            danças, rituais e ensinamentos passados de geração em geração. Esses
+            conhecimentos possuem grande importância para a preservação da
+            biodiversidade e para a compreensão da relação sustentável entre ser
+            humano e meio ambiente.
+          </p>
+        </div>
+
+        <div class="timeline-item">
+          <h3>Importância para o Brasil</h3>
+          <p>
+            A cultura indígena influenciou profundamente a formação da
+            identidade brasileira. Alimentos como tapioca, mandioca, açaí e
+            tucupi possuem origem indígena, assim como diversas palavras do
+            português utilizadas diariamente. Além disso, os povos indígenas
+            desempenham um papel fundamental na proteção das florestas, rios e
+            biodiversidade, sendo considerados grandes defensores do meio
+            ambiente e da sustentabilidade.
+          </p>
+        </div>
+
+        <div class="timeline-item">
+          <h3>Direitos dos Povos Originários</h3>
+          <p>
+            A Constituição Federal de 1988 garante aos povos indígenas direitos
+            relacionados à preservação de suas terras, culturas, línguas,
+            tradições e identidade. Também assegura acesso à educação, saúde e
+            proteção contra discriminação.
+          </p>
+        </div>
+      </div>
+
+      <div class="section-title" style="margin-top: 80px">
+        <h2>Nossa Plataforma Educativa</h2>
+        <p>
+          A plataforma Nhandereko foi criada com o objetivo de combater a
+          desinformação sobre os povos indígenas brasileiros e incentivar o
+          respeito à diversidade cultural presente no país. O projeto utiliza
+          tecnologia e recursos digitais educativos para aproximar estudantes,
+          professores e a comunidade da riqueza das culturas indígenas
+          brasileiras. Através da plataforma, os usuários poderão acessar
+          conteúdos multimídia, glossários de línguas indígenas, jogos
+          educativos, quizzes culturais, mapas interativos, histórias
+          tradicionais e informações sobre os direitos dos povos originários.
+        </p>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <div class="card-icon">🎯</div>
+          <h3>Objetivo</h3>
+          <p>
+            Desenvolver uma plataforma educativa interativa capaz de promover a
+            valorização das culturas indígenas brasileiras através da tecnologia
+            e do acesso à informação.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">⚡</div>
+          <h3>Performance</h3>
+          <p>
+            Sistema otimizado para oferecer uma experiência educativa dinâmica,
+            acessível e intuitiva para estudantes e professores.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">📱</div>
+          <h3>Responsividade</h3>
+          <p>
+            Plataforma totalmente responsiva para acesso em celulares, tablets e
+            computadores.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="problema">
+      <div class="section-title">
+        <h2>Problema Identificado</h2>
+        <p>
+          Muitas pessoas ainda possuem pouco conhecimento sobre os povos
+          indígenas brasileiros, suas tradições, idiomas, culturas e importância
+          histórica. Além disso, ainda existe preconceito e desinformação
+          relacionados aos povos originários.
+        </p>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <h3>Problema Principal</h3>
+          <p>
+            Foi identificado que existe pouca presença de conteúdos educativos
+            digitais voltados para o ensino da cultura indígena de forma moderna
+            e acessível para jovens e estudantes.
+          </p>
+        </div>
+
+        <div class="timeline-item">
+          <h3>Impactos</h3>
+          <p>
+            A falta de conhecimento gera estereótipos, preconceito cultural e
+            invisibilidade das tradições indígenas na sociedade.
+          </p>
+        </div>
+
+        <div class="timeline-item">
+          <h3>Necessidade</h3>
+          <p>
+            A tecnologia pode ajudar a divulgar informações corretas, preservar
+            histórias, línguas e tradições indígenas, além de promover
+            conscientização cultural.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="solucao">
+      <div class="section-title">
+        <h2>Nossa Solução</h2>
+        <p>
+          A solução desenvolvida utiliza tecnologia e educação digital para
+          valorizar os povos indígenas brasileiros através de conteúdos
+          multimídia, quizzes educativos e experiências interativas.
+        </p>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <div class="card-icon">💻</div>
+          <h3>Sistema Web</h3>
+          <p>
+            Plataforma educativa moderna com conteúdos culturais, históricos e
+            linguísticos sobre os povos indígenas brasileiros.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">☁</div>
+          <h3>Banco de Dados</h3>
+          <p>
+            Sistema com armazenamento de conteúdos educativos, artigos, vídeos,
+            glossários e materiais pedagógicos.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🚀</div>
+          <h3>Automação</h3>
+          <p>
+            Ferramentas interativas que incentivam o aprendizado através de
+            quizzes, jogos educativos e exploração cultural.
+          </p>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <h3>100%</h3>
+          <p>Responsivo</p>
+        </div>
+
+        <div class="stat">
+          <h3>24h</h3>
+          <p>Disponibilidade</p>
+        </div>
+
+        <div class="stat">
+          <h3>300+</h3>
+          <p>Etnias Representadas</p>
+        </div>
+
+        <div class="stat">
+          <h3>Web</h3>
+          <p>Plataforma Online</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="funcionalidades">
+      <div class="section-title">
+        <h2>Funcionalidades</h2>
+        <p>
+          A plataforma possui recursos educativos e culturais desenvolvidos para
+          promover conhecimento sobre os povos indígenas brasileiros.
+        </p>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <div class="card-icon">🔐</div>
+          <h3>Login e Cadastro</h3>
+          <p>
+            Sistema de login para estudantes e professores acessarem conteúdos
+            personalizados.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">📊</div>
+          <h3>Dashboard</h3>
+          <p>
+            Área educativa com informações culturais, históricas e conteúdos
+            interativos.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">📦</div>
+          <h3>Gerenciamento</h3>
+          <p>
+            Biblioteca multimídia com vídeos, artigos, áudios e materiais
+            educativos.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">⚙</div>
+          <h3>Integrações</h3>
+          <p>
+            Integração de conteúdos digitais, glossários de línguas indígenas e
+            mapas culturais.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">📱</div>
+          <h3>Design Responsivo</h3>
+          <p>
+            Interface adaptada para diferentes dispositivos e ambientes
+            escolares.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🌐</div>
+          <h3>Publicação Online</h3>
+          <p>
+            Projeto disponível online para ampliar o acesso à educação cultural
+            indígena.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="video">
+      <div class="section-title">
+        <h2>Pitch em Vídeo</h2>
+        <p>
+          Assista ao pitch oficial do projeto Nhandereko desenvolvido pelo
+          squad.
+        </p>
+      </div>
+
+      <div class="video-wrapper">
+        <div class="video-info">
+          <h3>Apresentação do Squad</h3>
+
+          <p>
+            O vídeo apresenta a contextualização do problema, a importância da
+            valorização dos povos indígenas brasileiros, as funcionalidades da
+            plataforma e a demonstração do protótipo.
+          </p>
+        </div>
+
+        <div class="video-container">
+          <!-- SUBSTITUA O LINK ABAIXO PELO LINK DO YOUTUBE -->
+          <iframe
+            width="560"
+            height="315"
+            src="https://www.youtube.com/embed/zyR0jB528KY?si=7kF8UCBD_NRvYecw"
+            title="YouTube video player"
+            frameborder="0"
+            allow="
+              accelerometer;
+              autoplay;
+              clipboard-write;
+              encrypted-media;
+              gyroscope;
+              picture-in-picture;
+              web-share;
+            "
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </div>
+    </section>
+
+    <section id="equipe">
+      <div class="section-title">
+        <h2>Equipe</h2>
+        <p>
+          Equipe responsável pela criação e desenvolvimento da plataforma
+          Nhandereko.
+        </p>
+      </div>
+
+      <div class="team">
+        <div class="member">
+          <div
+            style="
+              height: 260px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              font-size: 6rem;
+              background: transparent;
+              color: #2f855a;
+            "
+          >
+            💻
+          </div>
+
+          <div class="member-content">
+            <h3>Kemmily</h3>
+            <p>Pesquisadora e editora</p>
+          </div>
+        </div>
+
+        <div class="member">
+          <div
+            style="
+              height: 260px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              font-size: 6rem;
+              background: transparent;
+              color: #2f855a;
+            "
+          >
+            ⚙️
+          </div>
+
+          <div class="member-content">
+            <h3>Valentina</h3>
+            <p>Full-stack Developer (Figma e protótipos)</p>
+          </div>
+        </div>
+
+        <div class="member">
+          <div
+            style="
+              height: 260px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              font-size: 6rem;
+              background: transparent;
+              color: #2f855a;
+            "
+          >
+            🗄️
+          </div>
+
+          <div class="member-content">
+            <h3>Murilo</h3>
+            <p>Apresentador</p>
+          </div>
+        </div>
+
+        <div class="member">
+          <div
+            style="
+              height: 260px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              font-size: 6rem;
+              background: transparent;
+              color: #2f855a;
+            "
+          >
+            🎨
+          </div>
+
+          <div class="member-content">
+            <h3>Luan</h3>
+            <p>Roteirista</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>
+        © 2026 - Projeto Nhandereko desenvolvido no SENAI São Paulo<br />
+        Website criado pela equipe Nexus.
+      </p>
+    </footer>
+  </body>
+</html>
+
